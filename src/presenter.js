@@ -1,15 +1,21 @@
-import sumar from "./sumador";
+import Tennis from "./tennis.js"; // Asegúrate de que la ruta y extensión sean correctas
 
-const first = document.querySelector("#primer-numero");
-const second = document.querySelector("#segundo-numero");
-const form = document.querySelector("#sumar-form");
-const div = document.querySelector("#resultado-div");
+// Inicializamos el juego
+const game = new Tennis();
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+// Obtenemos los elementos del HTML
+const p1Button = document.querySelector("#p1-button");
+const p2Button = document.querySelector("#p2-button");
+const scoreDisplay = document.querySelector("#score-display");
 
-  const firstNumber = Number.parseInt(first.value);
-  const secondNumber = Number.parseInt(second.value);
+// Evento para el botón del Jugador 1
+p1Button.addEventListener("click", () => {
+    game.player1Scores();
+    scoreDisplay.innerText = game.score();
+});
 
-  div.innerHTML = "<p>" + sumar(firstNumber, secondNumber) + "</p>";
+// Evento para el botón del Jugador 2
+p2Button.addEventListener("click", () => {
+    game.player2Scores();
+    scoreDisplay.innerText = game.score();
 });
